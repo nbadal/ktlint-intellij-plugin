@@ -2,7 +2,7 @@ package com.nbadal.ktlint
 
 import com.intellij.openapi.components.service
 import com.intellij.openapi.project.Project
-import com.pinterest.ktlint.ruleset.standard.KtlintRulesetVersion
+import io.github.ktlint.intellij.ruleset.standard.KtlintRulesetVersion
 
 fun Project.config(): KtlintProjectSettings = service()
 

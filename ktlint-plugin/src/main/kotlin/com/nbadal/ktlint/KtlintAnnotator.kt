@@ -18,10 +18,11 @@ import com.nbadal.ktlint.actions.KtlintAutocorrectIntention
 import com.nbadal.ktlint.actions.KtlintFormatIntention
 import com.nbadal.ktlint.actions.KtlintRuleSuppressIntention
 import com.nbadal.ktlint.actions.ShowAllKtlintViolationsIntention
-import com.pinterest.ktlint.rule.engine.api.LintError
-import com.pinterest.ktlint.rule.engine.core.api.RuleId
-import com.pinterest.ktlint.rule.engine.core.api.RuleSetId
-import com.pinterest.ktlint.rule.engine.core.util.safeAs
+import io.github.ktlint.core.rule.engine.api.LintError
+import io.github.ktlint.core.rule.engine.core.api.RuleId
+import io.github.ktlint.core.rule.engine.core.api.RuleSetId
+import io.github.ktlint.core.rule.engine.core.util.safeAs
+import kotlin.collections.sortedWith
 
 /**
  * The information which is collected while holding the read lock.
@@ -121,7 +122,7 @@ internal class KtlintAnnotator : ExternalAnnotator<KtlintAnnotatorInfo, List<Lin
                             ?.also { ktlintDocumentSnapshot.document.setKtlintResult(ktlintDocumentSnapshot.modificationStamp, it) }
                     }
             }
-        }?.sortedWith(compareBy({ it.line }, { it.col }))
+        }?.sortedWith(compareBy<LintError>({ it.line }, { it.col }))
 
     override fun apply(
         psiFile: PsiFile,
