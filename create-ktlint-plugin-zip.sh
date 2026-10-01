@@ -8,7 +8,8 @@ function getGradleProperty {
     echo $PROPERTY_VALUE
 }
 
-INSTRUMENTED_JAR_FILE_NAME=$(find .intellijPlatform/sandbox/ktlint-plugin/*/plugins -name ktlint-plugin*.jar)
+# Find the plugin jar from the latest intellij platform sandbox
+INSTRUMENTED_JAR_FILE_NAME=$(find .intellijPlatform/sandbox/ktlint-plugin/*/plugins -name ktlint-plugin*.jar  | sort | tail -n 1)
 if [ $(echo ${INSTRUMENTED_JAR_FILE_NAME} | wc -l | cut -w -f 2) -eq 1 ]; then
   PLUGINS_DIR=${INSTRUMENTED_JAR_FILE_NAME%/ktlint/lib/*}
   INSTRUMENTED_JAR_FILE_NAME_WITHOUT_EXTENSION=${INSTRUMENTED_JAR_FILE_NAME%*.jar}
