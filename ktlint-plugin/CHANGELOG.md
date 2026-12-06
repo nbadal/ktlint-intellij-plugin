@@ -4,7 +4,7 @@
 
 ## [Unreleased]
 
-## [0.32.0-beta-1.2026-11-24_15-41-41] - 2026-11-24
+## [0.32.0] - 2026-12-06
 
 - Performance improvements by @halotukozak in https://github.com/nbadal/ktlint-intellij-plugin/pull/904
 - Violations not shown in "manual" mode on IDEA 2025.3 and before by @paul-dingemans in https://github.com/nbadal/ktlint-intellij-plugin/pull/908
@@ -17,7 +17,7 @@
 - Bump gradle-wrapper to 9.9.2 by @dependabot[bot] in https://github.com/nbadal/ktlint-intellij-plugin/pull/917
 - @halotukozak made their first contribution in https://github.com/nbadal/ktlint-intellij-plugin/pull/904
 
-## [[0.32.0-beta-1.2026-11-24]_15-41-36] - 2026-11-24
+## [[0.32.0-beta-1.2026-11-24]_15-41-41] - 2026-11-24
 
 - Performance improvements by @halotukozak in https://github.com/nbadal/ktlint-intellij-plugin/pull/904
 - Violations not shown in "manual" mode on IDEA 2025.3 and before by @paul-dingemans in https://github.com/nbadal/ktlint-intellij-plugin/pull/908
@@ -615,7 +615,8 @@
 - MVP: plugin that runs ktlint scanner and provides annotations. Lots more to do!
 - Initial scaffold created from [IntelliJ Platform Plugin Template](https://github.com/JetBrains/intellij-platform-plugin-template)
 
-[Unreleased]: https://github.com/nbadal/ktlint-intellij-plugin/compare/v0.32.0-beta-1.2026-11-24_15-41-41...HEAD
+[Unreleased]: https://github.com/nbadal/ktlint-intellij-plugin/compare/v0.32.0...HEAD
+[0.32.0]: https://github.com/nbadal/ktlint-intellij-plugin/compare/v0.32.0-beta-1.2026-11-24...v0.32.0
 [0.32.0-beta-1.2026-11-24]: https://github.com/nbadal/ktlint-intellij-plugin/compare/v0.31.0...v0.32.0-beta-1.2026-11-24
 [0.31.0]: https://github.com/nbadal/ktlint-intellij-plugin/compare/v0.31.0-beta-1.2026-09-16...v0.31.0
 [0.31.0-beta-1.2026-09-16]: https://github.com/nbadal/ktlint-intellij-plugin/compare/v0.30.5...v0.31.0-beta-1.2026-09-16
