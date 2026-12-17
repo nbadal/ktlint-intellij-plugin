@@ -98,6 +98,15 @@ kotlin {
 
 tasks {
     withType<ShadowJar> {
+        // TODO: Remove workaround for https://github.com/ktlint/ktlint/issues/3572 (e.g. the next "filesMatching" clause) when Ktlint 2.0.1
+        //  or 2.1.0 is released.
+        //  The ElementType class provided in `ktlint-lib/src` contains a super set of the one in the backward compatibility artifact of
+        //  Ktlint 2.0.0. The latter is missing definitions for ENUM_ENTRY_SUPERCLASS_REFERENCE_EXPRESSION and DOT_QUALIFIED_EXPRESSION. By
+        //  matching the plugin project's class first, it wins from the class provided by Ktlint.
+        filesMatching("com/pinterest/ktlint/rule/engine/core/api/ElementType*.class") {
+            duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        }
+
         // Relocate to prevent conflicts with same packages provided by Intellij IDEA as well. The embeddable Kotlin compiler in the Ktlint
         // jar differs from the compiler provided in the IDEA.
         // From "compatability verification" (plugin verifier) results:
