@@ -118,6 +118,12 @@ tasks {
         // The embeddable Kotlin compiler depends on kotlinx-coroutines. Without relocation, the plugin classloader loads these classes
         // instead of the coroutines provided by the IDE. The platform then can not inject its `CoroutineScope` into services.
         relocate("kotlinx.coroutines", "shadow.kotlinx.coroutines")
+        // Ktlint 2.0.0 uses the Kotlin Analysis API, which bundles its own (non-IDE) copy of the IntelliJ platform classes. Without relocation
+        // the plugin classloader defines e.g. `com.intellij.openapi.editor.Document` itself, resulting in a LinkageError (loader constraint
+        // violation) as the IDE already loaded that class.
+        relocate("com.intellij", "shadow.com.intellij")
+        relocate("com.google", "shadow.com.google")
+        relocate("it.unimi", "shadow.it.unimi")
 
         // Ktlint-lib itself may not be minimized as this would result in exceptions when loading custom rulesets as the RulesetProviderV3
         // cannot be found

@@ -72,6 +72,11 @@ afterEvaluate {
         // Cannot use the minimize-block as that would build a fat jar. The GitHub runner has too little diskspace to build the project if a
         // fat jar is built for each version of the ktlint rulesets. Also, the non-ktlint dependencies will not be used in the final ktlint-lib
         // jar as the files of the latest ruleset will be used instead.
+        // The Kotlin Analysis API (Ktlint 2.x) bundles IntelliJ platform classes. These are provided by ktlint-lib (relocated) and must not
+        // end up unrelocated on the plugin classpath as they clash with the classes of the IDE.
+        exclude("com/intellij/**")
+        exclude("com/google/**")
+        exclude("it/unimi/**")
         exclude("dev/**")
         exclude("gnu/**")
         exclude("io/github/oshai/**")

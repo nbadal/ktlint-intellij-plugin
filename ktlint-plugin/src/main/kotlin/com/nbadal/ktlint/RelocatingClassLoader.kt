@@ -52,6 +52,9 @@ class RelocatingClassLoader(
                         "org/jetbrains/org",
                         "org/jetbrains/concurrency",
                         "kotlinx/coroutines",
+                        "com/intellij",
+                        "com/google",
+                        "it/unimi",
                     )
             }
     }
