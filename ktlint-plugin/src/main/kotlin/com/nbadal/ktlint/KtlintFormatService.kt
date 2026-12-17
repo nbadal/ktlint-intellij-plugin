@@ -17,7 +17,7 @@ import com.intellij.psi.PsiDocumentManager
 import com.intellij.psi.PsiFile
 import com.intellij.psi.PsiManager
 import com.nbadal.ktlint.KtlintExecutionResult.FormatResult
-import com.pinterest.ktlint.rule.engine.core.util.safeAs
+import io.github.ktlint.core.rule.engine.core.util.safeAs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

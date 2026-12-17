@@ -12,7 +12,7 @@ allprojects {
         // Comment-out next line before publish on the default channel. It is okay to keep it when publishing to beta or dev channels
         // maven("https://central.sonatype.com/repository/maven-snapshots/")
         // Comment out next line before publishing to any channel
-        // mavenLocal()
+        mavenLocal()
     }
 }
 // repositories {
@@ -33,6 +33,8 @@ dependencies {
     api(libs.ktlintCliRulesetCore)
     api(libs.ktlintCliReporterCore)
     api(libs.ktlintCliReporterBaselineCore)
+    // Support loading of rulesets created with Ktlint 1.x ("com.pinterest.ktlint" packages)
+    api(libs.ktlintComPinterestBackwardCompatibility)
 
     // Add the latest version of ktlintRulesetStandard so that custom rulesets can be loaded. With this implementation dependency, a runtime
     // exception is thrown when loading a custom ruleset.
@@ -43,6 +45,9 @@ dependencies {
     // Potentially add the SNAPSHOT version of the next release
     // compileOnly(project(":ktlint-lib:ruleset-X-Y-X-SNAPSHOT")) // Required for IDE
     // implementation(project(":ktlint-lib:ruleset-X-Y-Z", "shadow"))
+
+    compileOnly(project(":ktlint-lib:ruleset-2-0-0")) // Required for IDE
+    implementation(project(":ktlint-lib:ruleset-2-0-0", "shadow"))
 
     compileOnly(project(":ktlint-lib:ruleset-1-8-0")) // Required for IDE
     implementation(project(":ktlint-lib:ruleset-1-8-0", "shadow"))
@@ -64,24 +69,16 @@ dependencies {
 
     compileOnly(project(":ktlint-lib:ruleset-1-3-0")) // Required for IDE
     implementation(project(":ktlint-lib:ruleset-1-3-0", "shadow"))
-
-    compileOnly(project(":ktlint-lib:ruleset-1-2-1")) // Required for IDE
-    implementation(project(":ktlint-lib:ruleset-1-2-1", "shadow"))
-
-    compileOnly(project(":ktlint-lib:ruleset-1-2-0")) // Required for IDE
-    implementation(project(":ktlint-lib:ruleset-1-2-0", "shadow"))
-
-    compileOnly(project(":ktlint-lib:ruleset-1-1-1")) // Required for IDE
-    implementation(project(":ktlint-lib:ruleset-1-1-1", "shadow"))
-
-    compileOnly(project(":ktlint-lib:ruleset-1-0-1")) // Required for IDE
-    implementation(project(":ktlint-lib:ruleset-1-0-1", "shadow"))
 }
 
 // Allow 'ktlint-plugin/build.gradle.kts' to depend on `ktlint-lib` without reference the "shadow" configuration
 configurations.runtimeElements {
     outgoing.artifacts.clear()
     outgoing.artifact(tasks.shadowJar)
+    // The shadow jar is a fat jar containing all dependencies. Do not expose them as separate (unrelocated) jars at runtime, as these
+    // would take precedence over the classes in the shadow jar. For example, the `ElementType` in the backward compatibility artifact of
+    // Ktlint 2.x lacks constants used by the Ktlint 1.x rulesets, resulting in a `NoSuchMethodError`.
+    setExtendsFrom(emptyList())
 }
 
 kotlin {
@@ -101,6 +98,15 @@ kotlin {
 
 tasks {
     withType<ShadowJar> {
+        // TODO: Remove workaround for https://github.com/ktlint/ktlint/issues/3572 (e.g. the next "filesMatching" clause) when Ktlint 2.0.1
+        //  or 2.1.0 is released.
+        //  The ElementType class provided in `ktlint-lib/src` contains a super set of the one in the backward compatibility artifact of
+        //  Ktlint 2.0.0. The latter is missing definitions for ENUM_ENTRY_SUPERCLASS_REFERENCE_EXPRESSION and DOT_QUALIFIED_EXPRESSION. By
+        //  matching the plugin project's class first, it wins from the class provided by Ktlint.
+        filesMatching("com/pinterest/ktlint/rule/engine/core/api/ElementType*.class") {
+            duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        }
+
         // Relocate to prevent conflicts with same packages provided by Intellij IDEA as well. The embeddable Kotlin compiler in the Ktlint
         // jar differs from the compiler provided in the IDEA.
         // From "compatability verification" (plugin verifier) results:
@@ -125,6 +131,12 @@ tasks {
         // The embeddable Kotlin compiler depends on kotlinx-coroutines. Without relocation, the plugin classloader loads these classes
         // instead of the coroutines provided by the IDE. The platform then can not inject its `CoroutineScope` into services.
         relocate("kotlinx.coroutines", "shadow.kotlinx.coroutines")
+        // Ktlint 2.0.0 uses the Kotlin Analysis API, which bundles its own (non-IDE) copy of the IntelliJ platform classes. Without relocation
+        // the plugin classloader defines e.g. `com.intellij.openapi.editor.Document` itself, resulting in a LinkageError (loader constraint
+        // violation) as the IDE already loaded that class.
+        relocate("com.intellij", "shadow.com.intellij")
+        relocate("com.google", "shadow.com.google")
+        relocate("it.unimi", "shadow.it.unimi")
 
         // Ktlint-lib itself may not be minimized as this would result in exceptions when loading custom rulesets as the RulesetProviderV3
         // cannot be found
