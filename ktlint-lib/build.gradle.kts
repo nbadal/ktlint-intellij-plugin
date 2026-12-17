@@ -75,6 +75,10 @@ dependencies {
 configurations.runtimeElements {
     outgoing.artifacts.clear()
     outgoing.artifact(tasks.shadowJar)
+    // The shadow jar is a fat jar containing all dependencies. Do not expose them as separate (unrelocated) jars at runtime, as these
+    // would take precedence over the classes in the shadow jar. For example, the `ElementType` in the backward compatibility artifact of
+    // Ktlint 2.x lacks constants used by the Ktlint 1.x rulesets, resulting in a `NoSuchMethodError`.
+    setExtendsFrom(emptyList())
 }
 
 kotlin {

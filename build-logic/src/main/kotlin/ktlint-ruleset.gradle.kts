@@ -64,6 +64,15 @@ afterEvaluate {
     }
 
     tasks.withType<ShadowJar>().configureEach {
+        if (ktlintVersion.startsWith("1.")) {
+            // Ktlint 1.x rules are compiled against the shaded packages of the embeddable Kotlin compiler. Ktlint 2.x provides the same
+            // classes (and the backward compatibility API) under their original `com.intellij` packages, which ktlint-lib relocates to
+            // `shadow.com.intellij`.
+            relocate("org.jetbrains.kotlin.com.intellij", "shadow.com.intellij")
+            relocate("org.jetbrains.kotlin.com.google", "shadow.com.google")
+            relocate("org.jetbrains.kotlin.it.unimi", "shadow.it.unimi")
+        }
+
         relocate(
             "$ktlintArtifactGroup.ruleset.standard",
             "io.github.ktlint.intellij.ruleset.standard.$relocateSuffix",

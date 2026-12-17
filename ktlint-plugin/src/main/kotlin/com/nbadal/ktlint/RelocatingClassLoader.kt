@@ -36,12 +36,19 @@ class RelocatingClassLoader(
         val remapper =
             object : Remapper() {
                 override fun map(internalName: String): String =
-                    if (isRelocated(internalName)) {
+                    if (embeddableShadedPrefixes.any { internalName.startsWith(it) }) {
+                        // Ktlint 1.x rulesets reference the packages shaded by the embeddable Kotlin compiler
+                        "shadow/com/${internalName.removePrefix("org/jetbrains/kotlin/com/")}"
+                    } else if (isRelocated(internalName)) {
                         // IMPORTANT: The prefix here must match the `ShadowJar` relocation target in ktlint-lib/build.gradle.kts
                         "shadow/$internalName"
                     } else {
                         internalName
                     }
+
+                // Must be kept in sync with the relocations for ktlint 1.x in build-logic/.../ktlint-ruleset.gradle.kts
+                private val embeddableShadedPrefixes =
+                    listOf("org/jetbrains/kotlin/com/intellij", "org/jetbrains/kotlin/com/google")
 
                 private fun isRelocated(internalName: String) = relocatedPrefixes.any { internalName.startsWith(it) }
 
