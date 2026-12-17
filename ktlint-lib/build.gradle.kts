@@ -94,7 +94,7 @@ kotlin {
                 .gradle
                 .dsl
                 .KotlinVersion
-                .KOTLIN_2_0,
+                .KOTLIN_2_2,
         )
     }
 }
