@@ -33,6 +33,7 @@ Enable and configure in `Preferences` > `Tools` > `KtLint`.
 <!-- Plugin change-notes start -->
 # Noteworthy changes
 
+* Add support for Ktlint 2.0.0 ruleset
 * Drop support for standard rulesets up until ktlint version 1.2.x. 
 * Rules provided by a custom ruleset can only run when they implement the RuleV2 interface provided by Ktlint 2.x. For a limited time the plugin provides backward compatibility but this support will be ended a future version without further prior notice. Please contact the maintainer of the custom ruleset to get it migrated soon.
 
@@ -51,17 +52,17 @@ The "Manual" mode of the plugin supports users that want to decide per lint viol
 
 | Feature                                                                              | Distract free mode (recommended) | Manual mode | Disabled mode |
 |--------------------------------------------------------------------------------------|----------------------------------|-------------|---------------|
-| Highlight problems which cannot be autocorrected [automatically]                     | *yes                             | *no         | no            |
-| Highlight problems for all Ktlint violations (in open editor window) [automatically] | *no                              | *yes        | no            |
-| Highlight problems for all Ktlint violations (in open editor window) [manually]      | *yes                             | *no         | yes           |
-| Format with ktlint after normal format [automatically]                               | *yes                             | *no         | no            |
-| Format with ktlint on save [automatically]                                           | *yes                             | *no         | no            |
-| Format with Ktlint [manually]                                                        | *no                              | *yes        | yes           |
-| Format file (in open editor window) [manually]                                       | *no                              | *yes        | yes           |
-| Format selected file(s) with ktlint [manually]                                       | *yes                             | *yes        | yes           |
-| Suppress ktlint violation [manually]                                                 | *yes                             | *yes        | no            |
-| Display problem with number of problems found by ktlint [automatically]              | *no                              | *yes        | no            |
-| Display banner with number of problems found by ktlint [automatically]               | *no                              | *no         | yes           |
+| Highlight problems which cannot be autocorrected \[automatically\]                     | *yes                             | *no         | no            |
+| Highlight problems for all Ktlint violations (in open editor window) \[automatically\] | *no                              | *yes        | no            |
+| Highlight problems for all Ktlint violations (in open editor window) \[manually\]      | *yes                             | *no         | yes           |
+| Format with ktlint after normal format \[automatically\]                               | *yes                             | *no         | no            |
+| Format with ktlint on save \[automatically\]                                           | *yes                             | *no         | no            |
+| Format with Ktlint \[manually\]                                                        | *no                              | *yes        | yes           |
+| Format file (in open editor window) \[manually\]                                       | *no                              | *yes        | yes           |
+| Format selected file(s) with ktlint \[manually\]                                       | *yes                             | *yes        | yes           |
+| Suppress ktlint violation \[manually\]                                                 | *yes                             | *yes        | no            |
+| Display problem with number of problems found by ktlint \[automatically\]              | *no                              | *yes        | no            |
+| Display banner with number of problems found by ktlint \[automatically\]               | *no                              | *no         | yes           |
 
 ## Installation
 

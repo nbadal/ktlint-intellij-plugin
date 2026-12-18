@@ -12,7 +12,7 @@ allprojects {
         // Comment-out next line before publish on the default channel. It is okay to keep it when publishing to beta or dev channels
         // maven("https://central.sonatype.com/repository/maven-snapshots/")
         // Comment out next line before publishing to any channel
-        mavenLocal()
+        // mavenLocal()
     }
 }
 // repositories {
