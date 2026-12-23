@@ -9,7 +9,7 @@ kotlin = "2.5.0"
 kover = "0.9.11"
 ktlint = "2.0.0"
 mockk = "1.14.13"
-qodana = "2026.3.2"
+qodana = "2026.3.4"
 shadow = "8.3.11"
 slf4j="2.0.20"
 
