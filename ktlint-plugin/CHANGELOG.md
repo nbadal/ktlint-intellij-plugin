@@ -4,19 +4,20 @@
 
 ## [Unreleased]
 
-## [0.33.0-beta-1.2026-12-18_06-23-56] - 2026-12-18
+## [0.33.0] - 2026-12-23
 
 - Add support for Ktlint 2.0.0 by @paul-dingemans in https://github.com/nbadal/ktlint-intellij-plugin/pull/930  
   IMPORTANT: Support for Ktlint rulesets prior to 1.3.0 has been dropped as those rulesets cannot be executed with Ktlint 2.0.0.
 - Fix url to Ktlint repository by @paul-dingemans in https://github.com/nbadal/ktlint-intellij-plugin/pull/920
 - Resolve deprecate usages of DaemonCodeAnalyzer restart function by @paul-dingemans in https://github.com/nbadal/ktlint-intellij-plugin/pull/919
-- Bump org.jetbrains.qodana to 2026.3.2 by @dependabot[bot] in https://github.com/nbadal/ktlint-intellij-plugin/pull/924
 - Bump io.mockk:mockk to 1.14.13 by @dependabot[bot] in https://github.com/nbadal/ktlint-intellij-plugin/pull/926
 - Bump gradle-wrapper to 9.9.4 by @dependabot[bot] in https://github.com/nbadal/ktlint-intellij-plugin/pull/927
 - Bump gradle/actions to 6.5.0 by @dependabot[bot] in https://github.com/nbadal/ktlint-intellij-plugin/pull/928
 - Bump org.jetbrains.kotlin.jvm to 2.5.0 by @dependabot[bot] in https://github.com/nbadal/ktlint-intellij-plugin/pull/925
+- Bump org.jetbrains.qodana from 2026.3.2 to 2026.3.4 by @dependabot[bot] in https://github.com/nbadal/ktlint-intellij-plugin/pull/932
+- Bump org.jetbrains.qodana to 2026.3.2 by @dependabot[bot] in https://github.com/nbadal/ktlint-intellij-plugin/pull/924
 
-## [[0.33.0-beta-1.2026-12-18]_06-23-51] - 2026-12-18
+## [[0.33.0-beta-1.2026-12-18]_06-23-56] - 2026-12-18
 
 - Add support for Ktlint 2.0.0 by @paul-dingemans in https://github.com/nbadal/ktlint-intellij-plugin/pull/930  
   IMPORTANT: Support for Ktlint rulesets prior to 1.3.0 has been dropped as those rulesets cannot be executed with Ktlint 2.0.0.
@@ -639,7 +640,8 @@
 - MVP: plugin that runs ktlint scanner and provides annotations. Lots more to do!
 - Initial scaffold created from [IntelliJ Platform Plugin Template](https://github.com/JetBrains/intellij-platform-plugin-template)
 
-[Unreleased]: https://github.com/nbadal/ktlint-intellij-plugin/compare/v0.33.0-beta-1.2026-12-18_06-23-56...HEAD
+[Unreleased]: https://github.com/nbadal/ktlint-intellij-plugin/compare/v0.33.0...HEAD
+[0.33.0]: https://github.com/nbadal/ktlint-intellij-plugin/compare/v0.33.0-beta-1.2026-12-18...v0.33.0
 [0.33.0-beta-1.2026-12-18]: https://github.com/nbadal/ktlint-intellij-plugin/compare/v0.32.0...v0.33.0-beta-1.2026-12-18
 [0.32.0]: https://github.com/nbadal/ktlint-intellij-plugin/compare/v0.32.0-beta-1.2026-11-24...v0.32.0
 [0.32.0-beta-1.2026-11-24]: https://github.com/nbadal/ktlint-intellij-plugin/compare/v0.31.0...v0.32.0-beta-1.2026-11-24
