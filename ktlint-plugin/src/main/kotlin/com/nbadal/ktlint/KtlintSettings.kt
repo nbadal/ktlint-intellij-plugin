@@ -86,6 +86,7 @@ class KtlintProjectSettings : PersistentStateComponent<KtlintProjectSettings> {
 
         this.ktlintRulesetVersion = state.ktlintRulesetVersion
         this.formatOnSave = state.formatOnSave
+        this.attachToIntellijFormat = state.attachToIntellijFormat
         this.baselinePath = state.baselinePath
         this.externalJarPaths = state.externalJarPaths
     }
