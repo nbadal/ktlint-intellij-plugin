@@ -45,6 +45,13 @@ import java.nio.file.Path
 
 private val logger = KtlintLogger()
 
+/**
+ * IntelliJ documents always store line separators as \n. Ktlint can return Windows line endings
+ * (for example from a .editorconfig with end_of_line=crlf), which document.setText rejects.
+ */
+internal fun normalizeLineSeparators(code: String): String =
+    if ('\r' in code) code.replace("\r\n", "\n").replace('\r', '\n') else code
+
 internal class KtlintRuleEngineWrapper internal constructor() {
     private val ktlintRuleWrapperConfig = KtlintRuleWrapperConfig()
 
@@ -215,7 +222,7 @@ internal class KtlintRuleEngineWrapper internal constructor() {
         ktlintDocumentSnapshot: KtlintDocumentSnapshot,
     ): FormatResult {
         val lintErrors = mutableListOf<LintError>()
-        val formattedCode =
+        val rawFormattedCode =
             when (ktlintFormatAutoCorrectHandler) {
                 is KtlintFileAutocorrectHandler -> {
                     ktlintRuleEngine.format(code) { lintError ->
@@ -255,6 +262,7 @@ internal class KtlintRuleEngineWrapper internal constructor() {
                     }
                 }
             }
+        val formattedCode = normalizeLineSeparators(rawFormattedCode)
         return FormatResult(
             lintErrors = lintErrors.filterNot { baselineErrors.contains(it) },
             formattedCode = formattedCode,
